@@ -3,7 +3,9 @@
 ```mermaid
 flowchart TD
     E["1 Design B Rest (später)"]
-    F["2 PR #1 aufteilen und prüfen"]
+    F["2 Linux AppImage (CachyOS)"]
+    G["3 macOS Universal (.dmg)"]
+    H["4 macOS Signierung entscheiden"]
 ```
 
 ## Offen
@@ -11,11 +13,12 @@ flowchart TD
 | Nr. | Punkt | Hinweis |
 |---|---|---|
 | 1 | Design-Punkte B aus `review.md`, die noch fehlen | Spalten sortieren und in der Breite ziehen, Suche/Filter, Ordner im Hintergrund durchsuchen |
-| 2 | Linux-Build für Linux Mint: zuerst Entscheidung Mint 21 oder 22, dann `.deb` mit `cargo-packager` über GitHub Actions. Im PR #1 gibt es dafür einen Vorschlag (`mise.toml`, Workflow), den wir nicht 1:1 übernehmen | `windows.yml` (neuer Workflow), `Cargo.toml` |
-| 3 | macOS-Build: `.dmg` mit `cargo-packager` (Universal-Build), über GitHub Actions. Erst nach Linux-Build | `windows.yml` (neuer Workflow), `Cargo.toml` |
-| 4 | `unsafe` in `mp3.rs` entfernen | `mp3lame-encoder` 0.3 hat `encode_to_vec` und `flush_to_vec`; MP3-Ausgabe vorher und nachher vergleichen (Dekodierung war bei der Aktualisierung 0,3 identisch) |
-| 5 | (optional) MP3-Pegel vor dem Encoder um 1 dB senken, gegen Übersteuerung bei sehr lauten Stücken. Nur bei hörbarer Verzerrung nötig (Messung: Ausschnitt „Lizard Brain“ 669 Samples auf Vollpegel, Vermont/Fragfest 0). Nachteil: MP3 etwas leiser als AIFF/FLAC | `mp3.rs`, `konverter.rs` |
-| 6 | (optional) LAME-Gapless-Header einbauen: MP3 beginnt und endet exakt wie die Quelle (aktuell ca. 25 ms Versatz am Anfang, 17 ms länger). Nur für millimetergenaue Cue-Punkte relevant. Mittlerer Aufwand, mit mehreren Playern testen | `mp3.rs` |
+| 2 | Linux-Build als AppImage (CachyOS ist Arch-basiert, `.deb` entfällt). Abhängigkeiten prüfen: GTK3/XDG-Portal für `rfd`, X11/Wayland für eframe. Test auf CachyOS unter Wayland und X11. Details: `plattformen.md` | `.github/workflows/`, `src/app.rs` |
+| 3 | macOS-Build als Universal-Binary (Intel und Apple Silicon in einer Datei), verpackt als `.dmg`, über GitHub Actions. Icon als `.icns`. „Zielordner öffnen“ mit `open`. Test auf MacBook Air M1 und einem Intel-Mac. Details: `plattformen.md` | `.github/workflows/`, `src/app.rs` |
+| 4 | macOS-Signierung entscheiden: ohne (Nutzer: Rechtsklick → Öffnen, kostenlos) oder mit Apple Developer Program (99 USD/Jahr, Signierung und Notarisierung). Entscheidung offen | `plattformen.md` |
+| 5 | `unsafe` in `mp3.rs` entfernen | `mp3lame-encoder` 0.3 hat `encode_to_vec` und `flush_to_vec`; MP3-Ausgabe vorher und nachher vergleichen (Dekodierung war bei der Aktualisierung 0,3 identisch) |
+| 6 | (optional) MP3-Pegel vor dem Encoder um 1 dB senken, gegen Übersteuerung bei sehr lauten Stücken. Nur bei hörbarer Verzerrung nötig (Messung: Ausschnitt „Lizard Brain“ 669 Samples auf Vollpegel, Vermont/Fragfest 0). Nachteil: MP3 etwas leiser als AIFF/FLAC | `mp3.rs`, `konverter.rs` |
+| 7 | (optional) LAME-Gapless-Header einbauen: MP3 beginnt und endet exakt wie die Quelle (aktuell ca. 25 ms Versatz am Anfang, 17 ms länger). Nur für millimetergenaue Cue-Punkte relevant. Mittlerer Aufwand, mit mehreren Playern testen | `mp3.rs` |
 
 ## Erledigt
 
@@ -50,4 +53,4 @@ flowchart TD
 
 Zu Punkt 6: `Cargo.toml` (Release mit `lto`, `codegen-units = 1`, `strip`), `.cargo/config.toml` (C-Laufzeit fest eingebaut, keine Visual-C++-Runtime nötig), `.github/workflows/windows.yml` (baut und testet auf GitHub, `.exe` als Download, bei Tag `v*` als Release). Im Sandbox-Test (Linux, 12 Dateien à 30 s, 96 kHz/24 Bit): AIFF 0,3 s, FLAC 0,8 s, MP3 2,3 s; alle 22 Tests grün. Die Windows-`.exe` wurde auf deinem PC gebaut und von dir als erledigt bestätigt.
 
-Später: Builds für macOS und Linux Mint über GitHub Actions.
+Später: Builds für macOS und Linux (CachyOS) über GitHub Actions, Details in `plattformen.md`.

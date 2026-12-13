@@ -20,3 +20,6 @@
 | Ordner und sein Unterordner beide hinzugefügt: Entfernen des einen nimmt Dateien mit, die auch im anderen liegen | Jede Datei steht nur einmal in der Liste und gehört zum zuerst hinzugefügten Ordner. Ordner erneut hinzufügen |
 
 Bei Fehlern: Maus über das rote **Fehler** halten. Immer mit Kopien testen.
+| Linux: „Keine Berechtigung“ beim Start | Das `.tar.gz` aus dem Artefakt entpacken, nicht die Datei einzeln kopieren; sonst `chmod +x audio-konverter` |
+| Linux: Ordnerdialog öffnet sich nicht | XDG-Portal fehlt: `sudo pacman -S xdg-desktop-portal-kde`, neu anmelden |
+| Linux: Taskleiste zeigt kein Schallplatten-Icon | Einmal `sh installieren.sh` ausführen; unter Wayland kommt das Icon aus der `.desktop`-Datei |

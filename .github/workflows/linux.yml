@@ -1,0 +1,28 @@
+# Baut die Linux-Version auf GitHub. Starten: Actions -> "Linux-Build" -> Run workflow.
+# Ergebnis: audio-konverter-linux.tar.gz als Download des Laufs (noch kein Release).
+# Gebaut auf Ubuntu 22.04, damit die Datei auch auf neueren Systemen wie CachyOS läuft.
+name: Linux-Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release
+      - run: cargo build --release
+      - name: Paket packen (Programm, Icon, Startmenü-Eintrag, Installationsskript)
+        run: |
+          mkdir audio-konverter
+          cp target/release/audio-konverter packaging/linux/* LICENSE audio-konverter/
+          cp assets/icon.png audio-konverter/audio-konverter.png
+          chmod +x audio-konverter/audio-konverter audio-konverter/installieren.sh
+          tar -czf audio-konverter-linux.tar.gz audio-konverter
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-konverter-linux
+          path: audio-konverter-linux.tar.gz

@@ -36,3 +36,4 @@ Lizenzen und Lücken prüfen: `cargo deny check`.
 - Nicht übernommen (YAGNI): `typos` (liefert bei deutschen Texten rund 200 Fehlalarme), `rustfmt.toml` (Standard reicht).
 - `cargo-machete` (ungenutzte Abhängigkeiten) läuft nur von Hand: `cargo install cargo-machete`, dann `cargo machete`. Stand 22.11.2026: keine ungenutzten Abhängigkeiten gefunden (Version 0.9.1; 0.10.1 braucht neueres Rust).
 - Hooks, `deny.toml` und `committed` wurden unter Linux geprüft, auf Windows noch nicht.
+- `linux.yml` führt `cargo test --release` auch unter Linux aus (Ubuntu 22.04). Der Linux-Build hängt fest nur an `libc`, `libm` und `libgcc_s`, geprüft mit `ldd`.

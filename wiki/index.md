@@ -29,6 +29,7 @@ flowchart LR
 - [bekannte-probleme.md](bekannte-probleme.md) – Fehler und Lösung
 - [dj-player.md](dj-player.md) – DJ-Player und unterstützte Formate
 - [release-plan.md](release-plan.md) – Plan: Release-Kette Win/macOS/Linux, Code-Prüfung
+- [plattformen.md](plattformen.md) – Vorgehen für Linux (`.tar.gz`, CachyOS) und macOS (Universal)
 - [pruefungen.md](pruefungen.md) – Lints, Pre-Commit-Hooks, `cargo deny`
 - [diagramme/](diagramme/) – `ablauf.md`, `architektur.md`
 

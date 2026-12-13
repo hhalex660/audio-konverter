@@ -2,20 +2,36 @@
 
 ```mermaid
 flowchart TD
-    E["1 Design B Rest (später)"]
-    F["2 Linux AppImage (CachyOS)"]
-    G["3 macOS Universal (.dmg)"]
-    H["4 macOS Signierung entscheiden"]
+    A["Push: linux.yml, main.rs, packaging/linux"] --> B["GitHub: Linux-Build starten"]
+    B --> C["Test auf CachyOS (KDE Plasma)"]
+    C --> D["Ergebnis melden"]
+    D --> E["Linux ans Release hängen"]
+    S["Später: 1, 3, 4, 5, 6, 7"]
 ```
+
+## Als Nächstes
+
+1. **Pushen** (Windows-PC, VS Code): `.github/workflows/linux.yml`, `packaging/linux/`, `src/main.rs` und die Wiki-Dateien.
+2. **Bauen:** GitHub → *Actions → Linux-Build → Run workflow*, danach das Artefakt `audio-konverter-linux` herunterladen.
+3. **Testen auf CachyOS:** entpacken, `./audio-konverter` starten, dann `sh installieren.sh`. Prüfliste in `plattformen.md`, einmal unter Wayland, einmal unter X11.
+4. **Ergebnis melden:** Fehlermeldungen wörtlich, Sitzung (Wayland oder X11).
+5. **Danach:** Linux ans Release hängen (`gh release upload` oder ein gemeinsamer Workflow) und neue Version taggen.
+
+Ausgesetzt: Punkte 1, 5, 6 und 7 (siehe „Später“). macOS (Punkte 3 und 4) kommt später.
 
 ## Offen
 
 | Nr. | Punkt | Hinweis |
 |---|---|---|
-| 1 | Design-Punkte B aus `review.md`, die noch fehlen | Spalten sortieren und in der Breite ziehen, Suche/Filter, Ordner im Hintergrund durchsuchen |
-| 2 | Linux-Build als AppImage (CachyOS ist Arch-basiert, `.deb` entfällt). Abhängigkeiten prüfen: GTK3/XDG-Portal für `rfd`, X11/Wayland für eframe. Test auf CachyOS unter Wayland und X11. Details: `plattformen.md` | `.github/workflows/`, `src/app.rs` |
+| 2 | Linux-Build: `linux.yml` (Ubuntu 22.04, nur Artefakt, kein Release), Paket `.tar.gz` mit Programm, Icon, `.desktop`-Datei und `installieren.sh`; App-ID für das Icon unter Wayland. **Gebaut, Test auf CachyOS (KDE Plasma) offen.** Details: `plattformen.md` | `.github/workflows/linux.yml`, `packaging/linux/`, `main.rs` |
 | 3 | macOS-Build als Universal-Binary (Intel und Apple Silicon in einer Datei), verpackt als `.dmg`, über GitHub Actions. Icon als `.icns`. „Zielordner öffnen“ mit `open`. Test auf MacBook Air M1 und einem Intel-Mac. Details: `plattformen.md` | `.github/workflows/`, `src/app.rs` |
 | 4 | macOS-Signierung entscheiden: ohne (Nutzer: Rechtsklick → Öffnen, kostenlos) oder mit Apple Developer Program (99 USD/Jahr, Signierung und Notarisierung). Entscheidung offen | `plattformen.md` |
+
+## Später
+
+| Nr. | Punkt | Hinweis |
+|---|---|---|
+| 1 | Design-Punkte B aus `review.md`, die noch fehlen | Spalten sortieren und in der Breite ziehen, Suche/Filter, Ordner im Hintergrund durchsuchen |
 | 5 | `unsafe` in `mp3.rs` entfernen | `mp3lame-encoder` 0.3 hat `encode_to_vec` und `flush_to_vec`; MP3-Ausgabe vorher und nachher vergleichen (Dekodierung war bei der Aktualisierung 0,3 identisch) |
 | 6 | (optional) MP3-Pegel vor dem Encoder um 1 dB senken, gegen Übersteuerung bei sehr lauten Stücken. Nur bei hörbarer Verzerrung nötig (Messung: Ausschnitt „Lizard Brain“ 669 Samples auf Vollpegel, Vermont/Fragfest 0). Nachteil: MP3 etwas leiser als AIFF/FLAC | `mp3.rs`, `konverter.rs` |
 | 7 | (optional) LAME-Gapless-Header einbauen: MP3 beginnt und endet exakt wie die Quelle (aktuell ca. 25 ms Versatz am Anfang, 17 ms länger). Nur für millimetergenaue Cue-Punkte relevant. Mittlerer Aufwand, mit mehreren Playern testen | `mp3.rs` |
@@ -53,4 +69,4 @@ flowchart TD
 
 Zu Punkt 6: `Cargo.toml` (Release mit `lto`, `codegen-units = 1`, `strip`), `.cargo/config.toml` (C-Laufzeit fest eingebaut, keine Visual-C++-Runtime nötig), `.github/workflows/windows.yml` (baut und testet auf GitHub, `.exe` als Download, bei Tag `v*` als Release). Im Sandbox-Test (Linux, 12 Dateien à 30 s, 96 kHz/24 Bit): AIFF 0,3 s, FLAC 0,8 s, MP3 2,3 s; alle 22 Tests grün. Die Windows-`.exe` wurde auf deinem PC gebaut und von dir als erledigt bestätigt.
 
-Später: Builds für macOS und Linux (CachyOS) über GitHub Actions, Details in `plattformen.md`.
+Linux: `linux.yml`, Test offen. macOS später. Details in `plattformen.md`.

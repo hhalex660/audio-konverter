@@ -13,7 +13,7 @@ flowchart LR
     SR -->|neue Version| B["Build-Matrix"]
     B --> W["Windows<br/>.exe (zip)"]
     B --> M["macOS<br/>.app in .dmg (Universal)"]
-    B --> L["Linux<br/>.deb + .tar.gz"]
+    B --> L["Linux<br/>.tar.gz"]
     W & M & L --> R["GitHub Release<br/>Downloads"]
 ```
 
@@ -35,17 +35,17 @@ Alternative ohne Node.js: `release-plz` (reines Rust, öffnet erst einen Release
 
 ## 2. Plattformen
 
-| | Windows | macOS | Linux (Mint) |
+| | Windows | macOS | Linux (CachyOS) |
 |---|---|---|---|
 | Runner | `windows-latest` | `macos-latest` (Apple Silicon) | `ubuntu-22.04` |
 | Ziel | `x86_64-pc-windows-msvc` | `aarch64-apple-darwin` + `x86_64-apple-darwin`, mit `lipo` zu einer Universal-Datei | `x86_64-unknown-linux-gnu` |
-| Paket | `.exe` im `.zip` (C-Laufzeit eingebaut, schon da) | `.app` in `.dmg` (Icon, Doppelklick, kein Terminal) | `.deb` (Doppelklick in Mint) und `.tar.gz` |
-| Werkzeug | keins nötig | `cargo-packager` | `cargo-packager` |
+| Paket | `.exe` im `.zip` (C-Laufzeit eingebaut, schon da) | `.app` in `.dmg` (Icon, Doppelklick, kein Terminal) | `.tar.gz` mit `.desktop`-Datei und `installieren.sh` (umgesetzt in `linux.yml`) |
+| Werkzeug | keins nötig | `cargo-packager` | keins nötig (`tar`) |
 | Signatur | keine; Warnung „Windows hat den PC geschützt“ → „Trotzdem ausführen“ | Ad-hoc-Signatur (kostenlos); Nutzer öffnet einmal per Rechtsklick → Öffnen. Notarisierung (99 $/Jahr) erst bei Bedarf | nicht nötig |
-| Besonderheit | – | rfd nutzt native Dialoge | Bau auf Ubuntu 22.04, damit die Datei auch auf Mint 21.x läuft (Runner voraussichtlich bis 2027, dann 24.04); Build braucht GTK3- und X11/Wayland-Pakete |
-| Später möglich | Windows auf ARM (`windows-11-arm`), Installer (NSIS/MSI) | Notarisierung | AppImage |
+| Besonderheit | – | rfd nutzt native Dialoge | Bau auf Ubuntu 22.04, damit die Datei auch auf älteren Systemen läuft (Runner voraussichtlich bis 2027, dann 24.04); Grafik und Wayland/X11 werden erst beim Start geladen |
+| Später möglich | Windows auf ARM (`windows-11-arm`), Installer (NSIS/MSI) | Notarisierung | AppImage, `.deb` |
 
-`cargo-packager` erzeugt `.app`/`.dmg`, `.deb`, AppImage und Windows-Installer mit einer Konfiguration in `Cargo.toml`. `cargo-dist` wurde verworfen: es ist auf Kommandozeilen-Programme ausgelegt und baut keine `.app`.
+Linux: siehe `plattformen.md`. `cargo-packager` erzeugt `.app`/`.dmg`, `.deb`, AppImage und Windows-Installer mit einer Konfiguration in `Cargo.toml`. `cargo-dist` wurde verworfen: es ist auf Kommandozeilen-Programme ausgelegt und baut keine `.app`.
 
 ## 3. Statische Code-Prüfung
 

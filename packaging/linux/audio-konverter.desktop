@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Audio-Konverter
+Comment=Audio-Ordner nach AIFF, MP3 oder FLAC umwandeln
+Comment[en]=Convert audio folders to AIFF, MP3 or FLAC
+Exec=audio-konverter %F
+Icon=audio-konverter
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupWMClass=audio-konverter

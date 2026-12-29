@@ -2,18 +2,18 @@
 
 ```mermaid
 flowchart TD
-    A["Tag v0.6.0 setzen"] --> B["build.yml: Windows und Linux bauen"]
-    B --> C["Release mit beiden Dateien"]
-    C --> D["Downloads prüfen"]
-    S["Später: 1, 3, 4, 5, 6, 7, 9"]
+    A["v0.6.0 veröffentlicht: Windows und Linux"] --> B{"Was kommt als Nächstes?"}
+    B --> M["macOS: 3 und 4"]
+    B --> D["Oberfläche: 1"]
+    B --> C["Code aufräumen: 5"]
+    S["Optional: 6, 7, 9"]
 ```
 
 ## Als Nächstes
 
-1. **Release 0.6.0:** Tag `v0.6.0` setzen, `build.yml` legt das Release mit beiden Dateien an.
-2. **Downloads prüfen:** `.exe` und `.tar.gz` aus dem Release einmal starten.
+Noch nicht entschieden: macOS (Punkte 3 und 4), Oberfläche (Punkt 1) oder Code aufräumen (Punkt 5).
 
-Ausgesetzt: Punkte 1, 5, 6, 7 und 9. macOS (Punkte 3 und 4) kommt später.
+Entwickelt wird unter Linux (CachyOS). Die Windows-`.exe` baut GitHub, unter Windows wird nur vor einem Release kurz getestet.
 
 ## Offen
 
@@ -65,6 +65,7 @@ Ausgesetzt: Punkte 1, 5, 6, 7 und 9. macOS (Punkte 3 und 4) kommt später.
 | 27 | Linux: Schallplatten-Icon in Startmenü und Taskleiste (CachyOS, Wayland). Ursache: KDE fand zum Namen `audio-konverter` ein allgemeines Audio-Symbol; `installieren.sh` trägt jetzt den vollen Pfad ein | `packaging/linux/installieren.sh` |
 | 28 | Linux-Version: `.tar.gz` mit Programm, Icon, `.desktop`-Datei und `installieren.sh`; getestet auf CachyOS (Wayland, X11 über XWayland) | `packaging/linux/`, `main.rs` |
 | 29 | Ein Workflow `build.yml` für Windows und Linux, ersetzt `windows.yml` und `linux.yml`; Release nur, wenn beide Builds grün sind | `.github/workflows/build.yml` |
+| 30 | Release 0.6.0 mit `audio-konverter.exe` und `audio-konverter-linux.tar.gz`; beide Downloads aus dem Release getestet (Windows 11, CachyOS) | `build.yml`, `Cargo.toml` |
 
 Zu Punkt 6: `Cargo.toml` (Release mit `lto`, `codegen-units = 1`, `strip`), `.cargo/config.toml` (C-Laufzeit fest eingebaut, keine Visual-C++-Runtime nötig), `.github/workflows/build.yml` (baut und testet auf GitHub, `.exe` als Download, bei Tag `v*` als Release). Im Sandbox-Test (Linux, 12 Dateien à 30 s, 96 kHz/24 Bit): AIFF 0,3 s, FLAC 0,8 s, MP3 2,3 s; alle 22 Tests grün. Die Windows-`.exe` wurde auf deinem PC gebaut und von dir als erledigt bestätigt.
 

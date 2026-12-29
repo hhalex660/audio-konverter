@@ -281,7 +281,7 @@ pub static EN: Texte = Texte {
     status_laeuft: "running",
     status_fertig: "done",
     status_fehler: "error",
-    leer_titel: "Add a folder or drag it here",
+    leer_titel: "Add a folder",
     leer_info: "WAV, AIFF and FLAC are converted to AIFF, MP3 or FLAC",
     ordner_ohne_cover: "Folders without cover",
     alle_haben_bild: "All folders with audio files have an image.",

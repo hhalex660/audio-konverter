@@ -2,12 +2,21 @@
 
 [Deutsch](README.de.md)
 
-Windows desktop app (Rust, egui) that converts whole folders of audio files, for example for the Pioneer XDJ-700 (plays AIFF and MP3, no FLAC). Own converter built in, no ffmpeg needed. User interface in German and English.
+Desktop app for Windows and Linux (Rust, egui) that converts whole folders of audio files, for example for the Pioneer XDJ-700 (plays AIFF and MP3, no FLAC). Own converter built in, no ffmpeg needed. User interface in German and English.
 
 ```mermaid
 flowchart LR
     A["Add folders"] --> B["Find files"] --> C["Choose target"] --> D["Convert in parallel"] --> E["Summary and CSV log"]
 ```
+
+## Download
+
+[Download the latest release](https://github.com/hhalex660/audio-konverter/releases/latest) (no account needed)
+
+- **Windows:** download `audio-konverter.exe` and run it, no installation needed.
+  The file is not signed, so Windows shows a warning on first start ("Windows protected your PC").
+  Click **More info** → **Run anyway**.
+- **Linux:** extract `audio-konverter-linux.tar.gz` and run `sh installieren.sh` once inside the `audio-konverter` folder.
 
 ## Features
 
@@ -21,7 +30,7 @@ flowchart LR
 - Language (German or English) and theme (System, Light, Dark) top right; target format, theme and window size are remembered
 - After a run: "Open target folder" and CSV log; smooth transitions, Lucide icons
 
-## Requirements
+## Build it yourself: requirements
 
 - Windows 11 or Linux (tested on CachyOS with KDE Plasma, see `wiki/plattformen.md`)
 - [Rust](https://rustup.rs) with the C++ Build Tools (C compiler for the built-in MP3 encoder)

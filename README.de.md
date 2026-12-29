@@ -2,12 +2,21 @@
 
 [English](README.md)
 
-Windows-Programm (Rust, egui), das ganze Ordner mit Audiodateien umwandelt, zum Beispiel für den Pioneer XDJ-700 (spielt AIFF und MP3, kein FLAC). Eigener Konverter eingebaut, kein ffmpeg nötig. Oberfläche auf Deutsch und Englisch.
+Programm für Windows und Linux (Rust, egui), das ganze Ordner mit Audiodateien umwandelt, zum Beispiel für den Pioneer XDJ-700 (spielt AIFF und MP3, kein FLAC). Eigener Konverter eingebaut, kein ffmpeg nötig. Oberfläche auf Deutsch und Englisch.
 
 ```mermaid
 flowchart LR
     A["Ordner hinzufügen"] --> B["Dateien suchen"] --> C["Ziel wählen"] --> D["Parallel umwandeln"] --> E["Zusammenfassung und CSV-Protokoll"]
 ```
+
+## Download
+
+[Neueste Version herunterladen](https://github.com/hhalex660/audio-konverter/releases/latest) (ohne Anmeldung)
+
+- **Windows:** `audio-konverter.exe` laden und starten, keine Installation nötig.
+  Die Datei ist nicht signiert, darum warnt Windows beim ersten Start („Der Computer wurde durch Windows geschützt“).
+  Dann auf **Weitere Informationen** → **Trotzdem ausführen** klicken.
+- **Linux:** `audio-konverter-linux.tar.gz` entpacken und im Ordner `audio-konverter` einmal `sh installieren.sh` ausführen.
 
 ## Funktionen
 
@@ -21,7 +30,7 @@ flowchart LR
 - Sprache Deutsch oder Englisch und Thema (System, Hell, Dunkel) oben rechts; Zielformat, Fenstergröße und Thema werden gemerkt
 - Nach dem Lauf: „Zielordner öffnen“ und CSV-Protokoll; sanfte Übergänge, Lucide-Icons
 
-## Voraussetzungen
+## Selbst bauen: Voraussetzungen
 
 - Windows 11 oder Linux (getestet auf CachyOS mit KDE Plasma, siehe `wiki/plattformen.md`)
 - [Rust](https://rustup.rs) mit den C++ Build Tools (C-Compiler für den eingebauten MP3-Encoder)

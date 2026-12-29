@@ -11,7 +11,7 @@ flowchart LR
 
 ## Download
 
-[Neueste Version herunterladen](https://github.com/hhalex660/audio-konverter/releases/latest) (ohne Anmeldung)
+[Neueste Version herunterladen](https://github.com/hhalex660/audio-konverter/releases/latest) (ohne Anmeldung) · [Anleitung](ANLEITUNG.md)
 
 - **Windows:** `audio-konverter.exe` laden und starten, keine Installation nötig.
   Die Datei ist nicht signiert, darum warnt Windows beim ersten Start („Der Computer wurde durch Windows geschützt“).

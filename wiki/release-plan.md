@@ -29,7 +29,7 @@ flowchart LR
 | Konfiguration | `.releaserc.json`: Plugins commit-analyzer, release-notes-generator, changelog, semantic-release-cargo, git, github |
 | Commit-Texte | Präfix Englisch, Rest darf Deutsch sein, z. B. `feat: FLAC fest auf 16 Bit` |
 
-Danach werden die Plattform-Dateien gebaut und an dasselbe Release gehängt. Der bisherige Workflow `windows.yml` geht darin auf.
+Danach werden die Plattform-Dateien gebaut und an dasselbe Release gehängt. Das Bauen und Anhängen erledigt `build.yml` schon jetzt, sobald ein Tag gesetzt wird.
 
 Alternative ohne Node.js: `release-plz` (reines Rust, öffnet erst einen Release-PR). Nicht gewählt, weil semantic-release gewünscht ist und ohne Zwischen-PR auskommt.
 
@@ -39,7 +39,7 @@ Alternative ohne Node.js: `release-plz` (reines Rust, öffnet erst einen Release
 |---|---|---|---|
 | Runner | `windows-latest` | `macos-latest` (Apple Silicon) | `ubuntu-22.04` |
 | Ziel | `x86_64-pc-windows-msvc` | `aarch64-apple-darwin` + `x86_64-apple-darwin`, mit `lipo` zu einer Universal-Datei | `x86_64-unknown-linux-gnu` |
-| Paket | `.exe` im `.zip` (C-Laufzeit eingebaut, schon da) | `.app` in `.dmg` (Icon, Doppelklick, kein Terminal) | `.tar.gz` mit `.desktop`-Datei und `installieren.sh` (umgesetzt in `linux.yml`) |
+| Paket | `.exe` im `.zip` (C-Laufzeit eingebaut, schon da) | `.app` in `.dmg` (Icon, Doppelklick, kein Terminal) | `.tar.gz` mit `.desktop`-Datei und `installieren.sh` (umgesetzt in `build.yml`) |
 | Werkzeug | keins nötig | `cargo-packager` | keins nötig (`tar`) |
 | Signatur | keine; Warnung „Windows hat den PC geschützt“ → „Trotzdem ausführen“ | Ad-hoc-Signatur (kostenlos); Nutzer öffnet einmal per Rechtsklick → Öffnen. Notarisierung (99 $/Jahr) erst bei Bedarf | nicht nötig |
 | Besonderheit | – | rfd nutzt native Dialoge | Bau auf Ubuntu 22.04, damit die Datei auch auf älteren Systemen läuft (Runner voraussichtlich bis 2027, dann 24.04); Grafik und Wayland/X11 werden erst beim Start geladen |
@@ -100,7 +100,7 @@ Stand: Lizenz GPL-3.0-or-later mit Urheber Alexander Singh 2026 ist eingetragen.
 
 1. Eigene `.exe` mit `cargo build --release` bauen und in den Hauptordner kopieren
 2. Zeit für 60 Tracks nach AIFF messen; über 60 s ist ein Problem
-3. GitHub-Workflow „Windows-Build“ starten, bis er grün ist
+3. GitHub-Workflow „Build“ starten, bis er grün ist
 4. Die `.exe` aus den Artifacts auf einem zweiten PC starten
 5. Release `v0.4.2` setzen, sobald der Workflow grün ist
 6. Versionsnummer in `Cargo.toml` steht noch auf 0.3.0; semantic-release setzt sie später automatisch

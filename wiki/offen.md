@@ -2,15 +2,16 @@
 
 ```mermaid
 flowchart TD
-    B["Committen und pushen"] --> C["GitHub: Linux-Build starten"]
-    C --> D["Linux ans Release hängen, v0.6.0"]
+    A["Tag v0.6.0 setzen"] --> B["build.yml: Windows und Linux bauen"]
+    B --> C["Release mit beiden Dateien"]
+    C --> D["Downloads prüfen"]
     S["Später: 1, 3, 4, 5, 6, 7, 9"]
 ```
 
 ## Als Nächstes
 
-1. **Committen und pushen**, danach *Actions → Linux-Build* und *Windows-Build → Run workflow*.
-2. **Release 0.6.0:** Linux ans Release hängen, Version anheben, Tag `v0.6.0`.
+1. **Release 0.6.0:** Tag `v0.6.0` setzen, `build.yml` legt das Release mit beiden Dateien an.
+2. **Downloads prüfen:** `.exe` und `.tar.gz` aus dem Release einmal starten.
 
 Ausgesetzt: Punkte 1, 5, 6, 7 und 9. macOS (Punkte 3 und 4) kommt später.
 
@@ -18,7 +19,6 @@ Ausgesetzt: Punkte 1, 5, 6, 7 und 9. macOS (Punkte 3 und 4) kommt später.
 
 | Nr. | Punkt | Hinweis |
 |---|---|---|
-| 2 | Linux-Build: `linux.yml` (Ubuntu 22.04, nur Artefakt, kein Release), Paket `.tar.gz` mit Programm, Icon, `.desktop`-Datei und `installieren.sh`; App-ID für das Icon unter Wayland. **Unter Wayland getestet, X11 über XWayland geprüft.** Details: `plattformen.md` | `.github/workflows/linux.yml`, `packaging/linux/`, `main.rs` |
 | 3 | macOS-Build als Universal-Binary (Intel und Apple Silicon in einer Datei), verpackt als `.dmg`, über GitHub Actions. Icon als `.icns`. „Zielordner öffnen“ mit `open`. Test auf MacBook Air M1 und einem Intel-Mac. Details: `plattformen.md` | `.github/workflows/`, `src/app.rs` |
 | 9 | Drag & Drop entfernt: Ordner aus dem Dateimanager ins Fenster ziehen funktioniert weder unter Windows noch unter CachyOS (Wayland). Unter Wayland vermutlich eine Grenze von `winit`, unter Windows ungeklärt. Wieder einbauen nur, wenn es auf beiden Systemen geht | `gui.rs`, `main.rs`, `texte.rs` |
 | 4 | macOS-Signierung entscheiden: ohne (Nutzer: Rechtsklick → Öffnen, kostenlos) oder mit Apple Developer Program (99 USD/Jahr, Signierung und Notarisierung). Entscheidung offen | `plattformen.md` |
@@ -56,14 +56,16 @@ Ausgesetzt: Punkte 1, 5, 6, 7 und 9. macOS (Punkte 3 und 4) kommt später.
 | 18 | Einstellungen merken, Zielordner öffnen, Themenwahl (System, Hell, Dunkel), sanfte Übergänge | `einstellungen.rs`, `app.rs`, `gui.rs`, `texte.rs` |
 | 19 | Dateiliste mit Ordner-Kopfzeilen statt Streifen und Ordner-Spalte (gut sichtbar in Hell und Dunkel) | `app.rs`, `gui.rs`, `texte.rs` |
 | 20 | Programm-Icon (Schallplatte) in der Windows-`.exe` und im Fenster (Titelleiste, Taskleiste) | `build.rs`, `assets/icon.ico`, `assets/icon.png`, `main.rs`, `Cargo.toml` |
-| 21 | Release-Tag wird gegen die Version in `Cargo.toml` geprüft | `scripts/check-release-version.py`, `tests/test_release_version.py`, `windows.yml` |
+| 21 | Release-Tag wird gegen die Version in `Cargo.toml` geprüft | `scripts/check-release-version.py`, `tests/test_release_version.py`, `build.yml` |
 | 22 | Abhängigkeiten aktualisiert: `rfd` 0.18, `mp3lame-encoder` 0.3; Mindestversionen `walkdir` 2.5, `id3` 1.17 (MP3 vor und nach dem Update: gleiche Größe, 320 kbit/s, Dekodierung identisch) | `Cargo.toml`, `Cargo.lock` |
 | 23 | Test-Ordner mit `tempfile`: eigener Ordner pro Test, wird gelöscht | `konverter.rs`, `app.rs`, `Cargo.toml` |
 | 24 | Prüfung: Cover-Tests räumen ihre Testbilder auf | `tags.rs` |
 | 25 | Audit-Fixes: Absturz im Konverter löscht die halbfertige Zieldatei; nur lesbare Bilder werden Cover (MIME-Typ aus dem Inhalt); versteckte Dateien und Ordner werden übersprungen; ungültige Fenstergröße (`NaN`) wird ignoriert | `konverter.rs`, `tags.rs`, `scan.rs`, `einstellungen.rs` |
 | 26 | PR #1 (Senci) geschlossen, nicht gemergt. Übernommen: Versionsprüfung (Skript und Test unverändert), Abhängigkeiten, Test-Ordner mit `tempfile`. Senci im Kommentar am PR genannt, Gutschrift in den Release-Notizen. Nicht übernommen: MP3-Nulldurchgangstest, `mise` (vorerst), Zeitlimit im Test | `scripts/`, `tests/`, `Cargo.toml`, `windows.yml` |
 | 27 | Linux: Schallplatten-Icon in Startmenü und Taskleiste (CachyOS, Wayland). Ursache: KDE fand zum Namen `audio-konverter` ein allgemeines Audio-Symbol; `installieren.sh` trägt jetzt den vollen Pfad ein | `packaging/linux/installieren.sh` |
+| 28 | Linux-Version: `.tar.gz` mit Programm, Icon, `.desktop`-Datei und `installieren.sh`; getestet auf CachyOS (Wayland, X11 über XWayland) | `packaging/linux/`, `main.rs` |
+| 29 | Ein Workflow `build.yml` für Windows und Linux, ersetzt `windows.yml` und `linux.yml`; Release nur, wenn beide Builds grün sind | `.github/workflows/build.yml` |
 
-Zu Punkt 6: `Cargo.toml` (Release mit `lto`, `codegen-units = 1`, `strip`), `.cargo/config.toml` (C-Laufzeit fest eingebaut, keine Visual-C++-Runtime nötig), `.github/workflows/windows.yml` (baut und testet auf GitHub, `.exe` als Download, bei Tag `v*` als Release). Im Sandbox-Test (Linux, 12 Dateien à 30 s, 96 kHz/24 Bit): AIFF 0,3 s, FLAC 0,8 s, MP3 2,3 s; alle 22 Tests grün. Die Windows-`.exe` wurde auf deinem PC gebaut und von dir als erledigt bestätigt.
+Zu Punkt 6: `Cargo.toml` (Release mit `lto`, `codegen-units = 1`, `strip`), `.cargo/config.toml` (C-Laufzeit fest eingebaut, keine Visual-C++-Runtime nötig), `.github/workflows/build.yml` (baut und testet auf GitHub, `.exe` als Download, bei Tag `v*` als Release). Im Sandbox-Test (Linux, 12 Dateien à 30 s, 96 kHz/24 Bit): AIFF 0,3 s, FLAC 0,8 s, MP3 2,3 s; alle 22 Tests grün. Die Windows-`.exe` wurde auf deinem PC gebaut und von dir als erledigt bestätigt.
 
-Linux: `linux.yml`, Test offen. macOS später. Details in `plattformen.md`.
+macOS später. Details in `plattformen.md`.

@@ -23,7 +23,7 @@ flowchart LR
 
 ## Voraussetzungen
 
-- Windows 11 (Linux: Test auf CachyOS läuft, siehe `wiki/plattformen.md`)
+- Windows 11 oder Linux (getestet auf CachyOS mit KDE Plasma, siehe `wiki/plattformen.md`)
 - [Rust](https://rustup.rs) mit den C++ Build Tools (C-Compiler für den eingebauten MP3-Encoder)
 
 ## Starten
@@ -34,7 +34,7 @@ cd audio-konverter
 cargo run --release
 ```
 
-Für echte Umwandlungen immer `--release`. Tests: `cargo test --release`. Fertige Datei: `cargo build --release`, Ergebnis `target\release\audio-konverter.exe` (eine Datei, ohne Rust und ohne Installation lauffähig). Ohne Rust auf dem PC: auf GitHub unter *Actions → Windows-Build → Run workflow*, die `.exe` ist der Download des Laufs; ein Tag wie `v0.4.0` erzeugt zusätzlich ein Release. Linux: *Actions → Linux-Build → Run workflow*, Download `audio-konverter-linux.tar.gz` (Programm, Icon, Startmenü-Eintrag, `installieren.sh`).
+Für echte Umwandlungen immer `--release`. Tests: `cargo test --release`. Fertige Datei: `cargo build --release`, Ergebnis `target\release\audio-konverter.exe` (eine Datei, ohne Rust und ohne Installation lauffähig). Ohne Rust auf dem PC: auf GitHub unter *Actions → Build → Run workflow*, die `.exe` ist der Download des Laufs; ein Tag wie `v0.4.0` erzeugt zusätzlich ein Release. Linux: *Actions → Build → Run workflow*, Download `audio-konverter-linux.tar.gz` (Programm, Icon, Startmenü-Eintrag, `installieren.sh`).
 
 Vor dem Commit prüfen: `prek install` (einmal), siehe `wiki/pruefungen.md`.
 
@@ -65,7 +65,6 @@ audio-konverter/
 
 ## Geplant
 
-- Linux: Build fertig (`linux.yml`), Test auf CachyOS läuft
 - Später macOS
 
 ## Lizenz

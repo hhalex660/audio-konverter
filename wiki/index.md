@@ -40,7 +40,7 @@ audio-konverter/
 ├── Cargo.toml, Cargo.lock
 ├── assets/icons/     Lucide-Icons (SVG)
 ├── deny.toml, committed.toml, .pre-commit-config.yaml   Prüfungen
-├── .cargo/config.toml, .github/workflows/windows.yml   Build der Windows-.exe
+├── .cargo/config.toml, .github/workflows/build.yml   Build für Windows und Linux, Release
 ├── src/              main, app, gui, icons, texte, einstellungen, scan, auftraege, konverter, aiff, mp3, flac, tags, bericht
 └── wiki/
 ```

@@ -2,14 +2,14 @@
 
 Ziel: ein Programm für drei Systeme. Gebaut wird auf GitHub, du brauchst dafür keinen eigenen Rechner. Getestet wird auf deinen Geräten.
 
-Stand: Windows fertig. Linux gebaut (`linux.yml`), Unter CachyOS (Wayland) weitgehend getestet, X11 über XWayland geprüft. macOS kommt später.
+Stand: Windows fertig. Linux fertig, getestet auf CachyOS (Wayland, X11 über XWayland). Beide baut `build.yml`. macOS kommt später.
 
 ## Überblick
 
 ```mermaid
 flowchart LR
-    Code[Quellcode auf GitHub] --> W1[windows.yml]
-    Code --> L1[linux.yml]
+    Code[Quellcode auf GitHub] --> W1[build.yml: Job windows]
+    Code --> L1[build.yml: Job linux]
     Code -.später.-> M1[macOS-Workflow]
     W1 --> W[Windows: .exe]
     L1 --> L[Linux: .tar.gz]
@@ -18,7 +18,7 @@ flowchart LR
     L --> T3[Test: CachyOS, KDE Plasma]
     M -.-> T2[Test: MacBook Air M1 und Intel-Mac]
     T1 --> R[Release vX.Y.Z]
-    T3 -.nach bestandenem Test.-> R
+    T3 --> R
 ```
 
 ## Entscheidungen
@@ -27,8 +27,8 @@ flowchart LR
 |---|---|---|
 | Windows | `.exe` mit Icon | fertig |
 | Linux-Format | `.tar.gz` mit Programm, Icon, `.desktop`-Datei und `installieren.sh` | KISS: kein AppImage (bräuchte `fuse2` auf CachyOS und mehr Werkzeuge in der CI), kein `.deb` (CachyOS ist Arch-basiert) |
-| Linux-Workflow | eigene Datei `linux.yml` | `windows.yml` bleibt unverändert, der Windows-Build kann nicht kaputtgehen |
-| Linux-Download | erst nur als Actions-Artefakt, kein Release | `windows.yml` legt das Release mit `gh release create` an; ein zweiter Workflow würde beim selben Tag scheitern. Zusammenführen nach bestandenem Test |
+| Workflow | eine Datei `build.yml` mit den Jobs `windows`, `linux` und `release` | Das Release entsteht erst, wenn beide Builds grün sind, und enthält immer beide Dateien |
+| Downloads | bei jedem Lauf als Actions-Artefakt (nur angemeldet), bei einem Tag `v*` im Release (für alle) | ein Release ohne Anmeldung herunterladbar |
 | Linux-Runner | `ubuntu-22.04` | Eine dort gebaute Datei läuft auch auf neueren Systemen (glibc), CachyOS ist neuer |
 | Icon unter Wayland | `with_app_id("audio-konverter")` in `main.rs` | KDE nimmt das Icon unter Wayland aus der `.desktop`-Datei. Windows und macOS ignorieren die Zeile (geprüft im Quellcode von egui-winit 0.29.1) |
 | macOS | Universal-Binary (Intel und Apple Silicon), `.dmg` | später |
@@ -38,7 +38,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A[Push vom Windows-PC aus VS Code] --> B[GitHub: Actions → Linux-Build → Run workflow]
+    A[Push vom Windows-PC aus VS Code] --> B[GitHub: Actions → Build → Run workflow]
     B --> C[cargo test und cargo build auf Ubuntu 22.04]
     C --> D[Paket packen: audio-konverter-linux.tar.gz]
     D --> E[Download: Artefakt audio-konverter-linux]
@@ -53,7 +53,7 @@ flowchart TD
 
 ### 1. Bauen (am Windows-PC)
 1. Änderungen pushen.
-2. Auf GitHub: *Actions → Linux-Build → Run workflow*.
+2. Auf GitHub: *Actions → Build → Run workflow*.
 3. Wenn der Lauf grün ist: unten bei *Artifacts* `audio-konverter-linux` herunterladen. GitHub liefert eine `.zip`, darin liegt `audio-konverter-linux.tar.gz`. Das `.tar.gz` behält die Ausführungsrechte, darum ist es extra verpackt.
 4. Auf CachyOS die Datei direkt von GitHub laden (im Browser angemeldet) oder per USB-Stick übertragen.
 
@@ -94,8 +94,8 @@ Rust brauchst du auf CachyOS nur, falls die Datei von GitHub nicht läuft und wi
 
 Plasma ab 6.8 hat keine X11-Sitzung mehr. Die X11-Spalte ist deshalb mit XWayland geprüft: `env -u WAYLAND_DISPLAY ./target/release/audio-konverter`.
 
-### 4. Release (nach bestandenem Test)
-Erst dann wird Linux an das Release gehängt. Dafür bekommt `linux.yml` bei Tags `gh release upload` und wartet auf den Windows-Job, oder beide Workflows werden zu einem zusammengelegt. Das entscheiden wir nach dem Test.
+### 4. Release
+Version in `Cargo.toml` anheben, `cargo build` (aktualisiert `Cargo.lock`), pushen, dann Tag `vX.Y.Z` setzen und pushen. `build.yml` baut beide Systeme und legt danach das Release mit `audio-konverter.exe` und `audio-konverter-linux.tar.gz` an. Schlägt ein Build fehl, entsteht kein Release.
 
 ## macOS (später)
 
@@ -117,4 +117,4 @@ flowchart TD
 - Grafik, Wayland und X11 werden erst beim Start geladen. Im Test-Build hängt die Datei fest nur an `libc`, `libm` und `libgcc_s`. Auf KDE Plasma ist alles andere vorhanden.
 - Nur x86_64. ARM-Linux ist nicht geplant.
 - `Icon=` braucht den vollen Pfad: Unter dem reinen Namen `audio-konverter` nimmt KDE ein allgemeines Audio-Symbol. `installieren.sh` setzt den Pfad.
-- Falls der GitHub-Build an fehlenden Bibliotheken scheitert, bekommt `linux.yml` einen `apt-get install`-Schritt.
+- Falls der GitHub-Build an fehlenden Bibliotheken scheitert, bekommt der Job `linux` in `build.yml` einen `apt-get install`-Schritt.

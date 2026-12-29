@@ -7,7 +7,7 @@
 | Eigener Konverter statt ffmpeg | keine zweite Programmdatei nötig, Standalone ist einfacher |
 | Zuerst nur Windows 11 | macOS/Linux später per GitHub Actions |
 | Linux als `.tar.gz` (Programm, Icon, `.desktop`, `installieren.sh`), kein AppImage, kein `.deb` | KISS; AppImage bräuchte `fuse2` auf CachyOS, `.deb` passt nicht zu Arch |
-| Eigene `linux.yml`, erst nur Artefakt, kein Release | `windows.yml` bleibt unverändert; zwei Workflows mit `gh release create` würden beim selben Tag kollidieren |
+| Ein Workflow `build.yml` für Windows und Linux | Das Release entsteht nur, wenn beide Builds grün sind; zwei Workflows mit `gh release create` würden beim selben Tag kollidieren |
 | App-ID `audio-konverter` im Fenster | KDE/Wayland nimmt das Icon aus der `.desktop`-Datei; Windows und macOS ignorieren die Zeile |
 | Ein Zielformat-Dropdown für alle | einfacher als je Datei |
 | MP3-Quellen immer gesperrt | MP3 nicht erneut umwandeln |

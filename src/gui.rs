@@ -7,8 +7,8 @@ use crate::konverter::Ziel;
 use crate::texte::{self, t, Sprache};
 use crate::{bericht, icons};
 use eframe::egui::{
-    self, vec2, Align, Align2, Checkbox, Color32, FontId, ImageSource, Label, Layout, Margin,
-    RichText, Sense, Ui, UiBuilder,
+    self, vec2, Align, Checkbox, Color32, FontId, ImageSource, Label, Layout, Margin, RichText,
+    Sense, Ui, UiBuilder,
 };
 use std::path::Path;
 
@@ -566,42 +566,6 @@ impl App {
         self.zeige_cover = offen;
     }
 
-    // Ordner per Drag & Drop aufnehmen; beim Ziehen Hinweis über dem Fenster
-    fn ablegen(&mut self, ctx: &egui::Context) {
-        let (abgelegt, schwebt): (Vec<_>, bool) = ctx.input(|i| {
-            (
-                i.raw
-                    .dropped_files
-                    .iter()
-                    .filter_map(|f| f.path.clone())
-                    .collect(),
-                !i.raw.hovered_files.is_empty(),
-            )
-        });
-        for p in abgelegt {
-            if p.is_dir() {
-                self.ordner_hinzufuegen(p);
-            } else {
-                self.meldung = Some(t().nur_ordner.into());
-            }
-        }
-        if schwebt && !self.laeuft {
-            let maler = ctx.layer_painter(egui::LayerId::new(
-                egui::Order::Foreground,
-                egui::Id::new("ablegen"),
-            ));
-            let rect = ctx.screen_rect();
-            maler.rect_filled(rect, 0.0, Color32::from_black_alpha(150));
-            maler.text(
-                rect.center(),
-                Align2::CENTER_CENTER,
-                t().hier_ablegen,
-                FontId::proportional(18.0),
-                Color32::WHITE,
-            );
-        }
-    }
-
     // Protokoll als CSV speichern (Dialog „Speichern unter“)
     fn protokoll_speichern(&mut self) {
         let Some(pfad) = rfd::FileDialog::new()
@@ -643,7 +607,6 @@ impl eframe::App for App {
             self.fenster = Some((groesse.x, groesse.y));
         }
         self.nachrichten_verarbeiten();
-        self.ablegen(ctx);
         self.werkzeugleiste(ctx);
         self.statusleiste(ctx);
         self.quellen(ctx);

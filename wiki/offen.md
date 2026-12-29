@@ -2,29 +2,25 @@
 
 ```mermaid
 flowchart TD
-    A["Push: linux.yml, main.rs, packaging/linux"] --> B["GitHub: Linux-Build starten"]
-    B --> C["Test auf CachyOS (KDE Plasma)"]
-    C --> D["Ergebnis melden"]
-    D --> E["Linux ans Release hängen"]
-    S["Später: 1, 3, 4, 5, 6, 7"]
+    B["Committen und pushen"] --> C["GitHub: Linux-Build starten"]
+    C --> D["Linux ans Release hängen, v0.6.0"]
+    S["Später: 1, 3, 4, 5, 6, 7, 9"]
 ```
 
 ## Als Nächstes
 
-1. **Pushen** (Windows-PC, VS Code): `.github/workflows/linux.yml`, `packaging/linux/`, `src/main.rs` und die Wiki-Dateien.
-2. **Bauen:** GitHub → *Actions → Linux-Build → Run workflow*, danach das Artefakt `audio-konverter-linux` herunterladen.
-3. **Testen auf CachyOS:** entpacken, `./audio-konverter` starten, dann `sh installieren.sh`. Prüfliste in `plattformen.md`, einmal unter Wayland, einmal unter X11.
-4. **Ergebnis melden:** Fehlermeldungen wörtlich, Sitzung (Wayland oder X11).
-5. **Danach:** Linux ans Release hängen (`gh release upload` oder ein gemeinsamer Workflow) und neue Version taggen.
+1. **Committen und pushen**, danach *Actions → Linux-Build* und *Windows-Build → Run workflow*.
+2. **Release 0.6.0:** Linux ans Release hängen, Version anheben, Tag `v0.6.0`.
 
-Ausgesetzt: Punkte 1, 5, 6 und 7 (siehe „Später“). macOS (Punkte 3 und 4) kommt später.
+Ausgesetzt: Punkte 1, 5, 6, 7 und 9. macOS (Punkte 3 und 4) kommt später.
 
 ## Offen
 
 | Nr. | Punkt | Hinweis |
 |---|---|---|
-| 2 | Linux-Build: `linux.yml` (Ubuntu 22.04, nur Artefakt, kein Release), Paket `.tar.gz` mit Programm, Icon, `.desktop`-Datei und `installieren.sh`; App-ID für das Icon unter Wayland. **Gebaut, Test auf CachyOS (KDE Plasma) offen.** Details: `plattformen.md` | `.github/workflows/linux.yml`, `packaging/linux/`, `main.rs` |
+| 2 | Linux-Build: `linux.yml` (Ubuntu 22.04, nur Artefakt, kein Release), Paket `.tar.gz` mit Programm, Icon, `.desktop`-Datei und `installieren.sh`; App-ID für das Icon unter Wayland. **Unter Wayland getestet, X11 über XWayland geprüft.** Details: `plattformen.md` | `.github/workflows/linux.yml`, `packaging/linux/`, `main.rs` |
 | 3 | macOS-Build als Universal-Binary (Intel und Apple Silicon in einer Datei), verpackt als `.dmg`, über GitHub Actions. Icon als `.icns`. „Zielordner öffnen“ mit `open`. Test auf MacBook Air M1 und einem Intel-Mac. Details: `plattformen.md` | `.github/workflows/`, `src/app.rs` |
+| 9 | Drag & Drop entfernt: Ordner aus dem Dateimanager ins Fenster ziehen funktioniert weder unter Windows noch unter CachyOS (Wayland). Unter Wayland vermutlich eine Grenze von `winit`, unter Windows ungeklärt. Wieder einbauen nur, wenn es auf beiden Systemen geht | `gui.rs`, `main.rs`, `texte.rs` |
 | 4 | macOS-Signierung entscheiden: ohne (Nutzer: Rechtsklick → Öffnen, kostenlos) oder mit Apple Developer Program (99 USD/Jahr, Signierung und Notarisierung). Entscheidung offen | `plattformen.md` |
 
 ## Später
@@ -66,6 +62,7 @@ Ausgesetzt: Punkte 1, 5, 6 und 7 (siehe „Später“). macOS (Punkte 3 und 4) k
 | 24 | Prüfung: Cover-Tests räumen ihre Testbilder auf | `tags.rs` |
 | 25 | Audit-Fixes: Absturz im Konverter löscht die halbfertige Zieldatei; nur lesbare Bilder werden Cover (MIME-Typ aus dem Inhalt); versteckte Dateien und Ordner werden übersprungen; ungültige Fenstergröße (`NaN`) wird ignoriert | `konverter.rs`, `tags.rs`, `scan.rs`, `einstellungen.rs` |
 | 26 | PR #1 (Senci) geschlossen, nicht gemergt. Übernommen: Versionsprüfung (Skript und Test unverändert), Abhängigkeiten, Test-Ordner mit `tempfile`. Senci im Kommentar am PR genannt, Gutschrift in den Release-Notizen. Nicht übernommen: MP3-Nulldurchgangstest, `mise` (vorerst), Zeitlimit im Test | `scripts/`, `tests/`, `Cargo.toml`, `windows.yml` |
+| 27 | Linux: Schallplatten-Icon in Startmenü und Taskleiste (CachyOS, Wayland). Ursache: KDE fand zum Namen `audio-konverter` ein allgemeines Audio-Symbol; `installieren.sh` trägt jetzt den vollen Pfad ein | `packaging/linux/installieren.sh` |
 
 Zu Punkt 6: `Cargo.toml` (Release mit `lto`, `codegen-units = 1`, `strip`), `.cargo/config.toml` (C-Laufzeit fest eingebaut, keine Visual-C++-Runtime nötig), `.github/workflows/windows.yml` (baut und testet auf GitHub, `.exe` als Download, bei Tag `v*` als Release). Im Sandbox-Test (Linux, 12 Dateien à 30 s, 96 kHz/24 Bit): AIFF 0,3 s, FLAC 0,8 s, MP3 2,3 s; alle 22 Tests grün. Die Windows-`.exe` wurde auf deinem PC gebaut und von dir als erledigt bestätigt.
 

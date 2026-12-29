@@ -11,7 +11,7 @@ flowchart LR
 
 ## Funktionen
 
-- Ordner per Knopf (mehrere auf einmal), Drag & Drop oder Kommandozeile; Unterordner werden durchsucht, versteckte Dateien und Ordner übersprungen
+- Ordner per Knopf (mehrere auf einmal) oder Kommandozeile; Unterordner werden durchsucht, versteckte Dateien und Ordner übersprungen
 - Quellen: FLAC, WAV, AIFF; Ziel **AIFF** (16 Bit, 44,1 kHz), **MP3** (320 kbit/s, 44,1 kHz) oder **FLAC** (16 Bit, 44,1 kHz)
 - Kompakte Tabelle: pro Ordner eine Kopfzeile (Pfad, Dateianzahl), darunter Häkchen, Nr, Datei, Format, Status mit Icon; alle an/aus im Kopf
 - Mehrere Dateien gleichzeitig (ein Thread pro CPU-Kern), Abbrechen jederzeit

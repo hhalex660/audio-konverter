@@ -2,7 +2,7 @@
 
 Ziel: ein Programm für drei Systeme. Gebaut wird auf GitHub, du brauchst dafür keinen eigenen Rechner. Getestet wird auf deinen Geräten.
 
-Stand: Windows fertig. Linux gebaut (`linux.yml`), Test auf CachyOS offen. macOS kommt später.
+Stand: Windows fertig. Linux gebaut (`linux.yml`), Unter CachyOS (Wayland) weitgehend getestet, X11 über XWayland geprüft. macOS kommt später.
 
 ## Überblick
 
@@ -80,18 +80,19 @@ Rust brauchst du auf CachyOS nur, falls die Datei von GitHub nicht läuft und wi
 
 | Prüfung | Windows | CachyOS Wayland | CachyOS X11 | MacBook Air M1 | Intel-Mac |
 |---|---|---|---|---|---|
-| Starten | ✓ | | | später | später |
-| Ordner hinzufügen (Dialog) | ✓ | | | | |
-| Drag & Drop eines Ordners | | | | | |
-| Umwandeln nach AIFF, MP3, FLAC | ✓ | | | | |
-| Cover eingebettet | ✓ | | | | |
-| Einstellungen bleiben nach Neustart (Linux: `~/.config/audio-konverter`) | ✓ | | | | |
-| „Zielordner öffnen“ (Linux: `xdg-open`, öffnet Dolphin) | ✓ | | | | |
-| Icon in Fenster und Taskleiste (Linux: nach `installieren.sh`) | ✓ | | | | |
-| Pfade mit Leerzeichen und Umlauten | | | | | |
-| Versteckte Ordner (`.name`) werden übersprungen | | | | | |
+| Starten | ✓ | ✓ | ✓ (XWayland) | später | später |
+| Ordner hinzufügen (Dialog) | ✓ | ✓ | ✓ (XWayland) | | |
+| Drag & Drop eines Ordners | ✗ | ✗ | | | |
+| Umwandeln nach AIFF, MP3, FLAC | ✓ | ✓ (58 Tracks, 27 s) | ✓ (XWayland) | | |
+| Cover eingebettet | ✓ | ✓ (WAV, FLAC, MP3) | | | |
+| Einstellungen bleiben nach Neustart (Linux: `~/.config/audio-konverter`) | ✓ | ✓ | | | |
+| „Zielordner öffnen“ (Linux: `xdg-open`, öffnet Dolphin) | ✓ | ✓ | | | |
+| Protokoll (CSV) | | ✓ | | | |
+| Icon in Fenster und Taskleiste (Linux: nach `installieren.sh`) | ✓ | ✓ | | | |
+| Pfade mit Leerzeichen und Umlauten | | ✓ | | | |
+| Versteckte Ordner (`.name`) werden übersprungen | | ✓ | | | |
 
-Wayland oder X11 wählst du in KDE Plasma beim Anmelden unten links (Sitzung).
+Plasma ab 6.8 hat keine X11-Sitzung mehr. Die X11-Spalte ist deshalb mit XWayland geprüft: `env -u WAYLAND_DISPLAY ./target/release/audio-konverter`.
 
 ### 4. Release (nach bestandenem Test)
 Erst dann wird Linux an das Release gehängt. Dafür bekommt `linux.yml` bei Tags `gh release upload` und wartet auf den Windows-Job, oder beide Workflows werden zu einem zusammengelegt. Das entscheiden wir nach dem Test.
@@ -115,4 +116,5 @@ flowchart TD
 - Der Ordnerdialog nutzt das XDG-Portal (`xdg-desktop-portal-kde`). Fehlt es, öffnet sich kein Dialog. Abhilfe: `sudo pacman -S xdg-desktop-portal-kde`.
 - Grafik, Wayland und X11 werden erst beim Start geladen. Im Test-Build hängt die Datei fest nur an `libc`, `libm` und `libgcc_s`. Auf KDE Plasma ist alles andere vorhanden.
 - Nur x86_64. ARM-Linux ist nicht geplant.
+- `Icon=` braucht den vollen Pfad: Unter dem reinen Namen `audio-konverter` nimmt KDE ein allgemeines Audio-Symbol. `installieren.sh` setzt den Pfad.
 - Falls der GitHub-Build an fehlenden Bibliotheken scheitert, bekommt `linux.yml` einen `apt-get install`-Schritt.

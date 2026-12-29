@@ -27,7 +27,7 @@
 | S | Hauptknopf im hellen Thema blass, weiße Schrift kaum lesbar | behoben: feste Akzentfarbe |
 | A | Bilderliste schob die Tabelle nach unten, zweites Fenster nur für fehlende Cover | behoben: ein Fenster „Cover“ mit beiden Listen, Knopf zeigt „3 fehlen“ |
 | A | Keine Mehrfachauswahl | behoben: Kopf-Häkchen für alle |
-| A | Ordner nur einzeln über Dialog | behoben: mehrere im Dialog, Drag & Drop, Programm-Argumente |
+| A | Ordner nur einzeln über Dialog | behoben: mehrere im Dialog, Programm-Argumente. Drag & Drop wieder entfernt, siehe `offen.md` Punkt 9 |
 | A | Leere Ansicht ohne Hinweis | behoben: Icon und Hinweis in der Mitte |
 | A | Kein Ergebnis nach dem Lauf, „0 ausgewählt“ springt während des Laufs | behoben: Zusammenfassung, ruhige Statuszeile |
 | A | Viel Hilfetext in der Seitenleiste, „x“ als Buchstabe | behoben: Tooltips, Icon-Knöpfe |

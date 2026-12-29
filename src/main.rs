@@ -47,7 +47,6 @@ fn main() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([breite.clamp(720.0, 8000.0), hoehe.clamp(400.0, 8000.0)])
             .with_min_inner_size([720.0, 400.0])
-            .with_drag_and_drop(true)
             .with_icon(fenster_icon())
             // Linux/Wayland: Icon kommt aus audio-konverter.desktop (Windows ignoriert die Zeile)
             .with_app_id("audio-konverter"),

@@ -79,7 +79,7 @@ flowchart LR
 |---|---|
 | `main.rs` | Start, Ordner aus Programm-Argumenten |
 | `app.rs` | `App`, `Datei`, `Bild`, `Status`, Ordner, Auswahl, Start, Abbruch, Zusammenfassung |
-| `gui.rs` | Stil, Werkzeugleiste, Quellen, Tabelle, Statusleiste, Fenster „Cover“, Drag & Drop |
+| `gui.rs` | Stil, Werkzeugleiste, Quellen, Tabelle, Statusleiste, Fenster „Cover“ |
 | `icons.rs` | Lucide-Icons |
 | `scan.rs` | Audio- und Bilddateien in einem Durchlauf finden |
 | `auftraege.rs` | Aufträge parallel im Hintergrund, Nachrichten an die Oberfläche |

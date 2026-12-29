@@ -11,7 +11,7 @@ flowchart LR
 
 ## Features
 
-- Add folders via button (several at once), drag and drop or command line; subfolders are scanned, hidden files and folders are skipped
+- Add folders via button (several at once) or command line; subfolders are scanned, hidden files and folders are skipped
 - Sources: FLAC, WAV, AIFF; target **AIFF** (16 bit, 44.1 kHz), **MP3** (320 kbit/s, 44.1 kHz) or **FLAC** (16 bit, 44.1 kHz)
 - Compact table: one header row per folder (path, file count), then checkbox, number, file, format, status with icon; select all in the header
 - Several files at once (one thread per CPU core), cancel at any time

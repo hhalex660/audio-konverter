@@ -1,6 +1,6 @@
 # Funktionen
 
-- Ordner per Knopf (mehrere auf einmal), per Drag & Drop oder als Programm-Argument hinzufügen; Unterordner werden durchsucht; versteckte Dateien und Ordner (z. B. `._Titel.wav` vom Mac, Papierkorb, versteckte Media-Player-Bilder) werden übersprungen
+- Ordner per Knopf (mehrere auf einmal), als Programm-Argument hinzufügen; Unterordner werden durchsucht; versteckte Dateien und Ordner (z. B. `._Titel.wav` vom Mac, Papierkorb, versteckte Media-Player-Bilder) werden übersprungen
 - Quellen: FLAC, WAV, AIFF (MP3 wird gelistet, aber nie umgewandelt)
 - Ziel per Dropdown: AIFF 16 Bit 44,1 kHz, MP3 320 kbit/s 44,1 kHz oder FLAC 16 Bit 44,1 kHz
 - Tabelle: pro Ordner eine Kopfzeile (Pfad, Dateianzahl); darunter Häkchen, Nr, Datei, Format (z. B. FLAC → AIFF), Status mit Icon
